@@ -142,3 +142,9 @@ article,section{scroll-margin-top:84px}
   .actions .btn{padding:11px 13px;font-size:13px}
   .actions .btn.pdf{padding:11px 14px}
 }
+
+/* phone: comfortable touch targets */
+@media (max-width:900px){
+  .chip{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .rate,.player .rate{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+}
