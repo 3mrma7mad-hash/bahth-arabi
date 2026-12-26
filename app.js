@@ -5,6 +5,8 @@
   function fmt(s){ if (!isFinite(s) || s < 0) s = 0; var m = Math.floor(s/60), sec = Math.floor(s%60);
     return ar(m) + ':' + ar(sec < 10 ? '0'+sec : sec); }
 
+  function fmtDur(s){ return fmt(Math.round(s)); }
+
   var players = [].slice.call(document.querySelectorAll('.player'));
   var chapters = players.map(function(p){
     return { el:p, src:p.getAttribute('data-src'), title:p.getAttribute('data-title')||'',
@@ -37,7 +39,7 @@
       icon(c.play, active && !audio.paused);
       c.fill.style.width = active ? (audio.duration ? (audio.currentTime/audio.duration*100)+'%' : '0%') : '0%';
       c.cur.textContent = active ? fmt(audio.currentTime) : '٠:٠٠';
-      c.dur.textContent = active && audio.duration ? fmt(audio.duration) : (c.dur.getAttribute('data-d') || '—');
+      c.dur.textContent = active && audio.duration ? fmtDur(audio.duration) : (c.dur.getAttribute('data-d') || '—');
     });
     var playing = current > -1 && !audio.paused;
     icon(miniPlay, playing);
