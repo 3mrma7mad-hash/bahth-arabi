@@ -107,3 +107,26 @@ ol.refs a{font-size:12.5px;color:#2f5d7c;direction:ltr;unicode-bidi:embed;displa
 .mini .bar span{position:absolute;inset:0 auto 0 0;width:0;background:var(--gold);border-radius:2px}
 .mini .close{flex:0 0 auto;width:30px;height:30px;color:#a99f8b;font-size:18px;line-height:1}
 @media (min-width:760px){:root{--pad:28px}body{font-size:19px}.ch-body{font-size:19px}.chapter{padding-top:52px}}
+
+
+/* ---------- tablet: two-pane app layout ---------- */
+@media (min-width:900px){
+  :root{--maxw:1040px;--pad:44px;--side:330px}
+  body{padding-right:var(--side);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .topbar-in{max-width:none}
+  .chips{position:fixed;top:0;right:0;bottom:0;width:var(--side);z-index:65;
+    display:flex;flex-direction:column;align-items:stretch;gap:2px;
+    overflow-y:auto;overflow-x:hidden;padding:20px 16px 90px;
+    background:var(--paper-2);border-left:1px solid var(--line);
+    -webkit-mask-image:none;mask-image:none}
+  .chips::before{content:"الفهرس";font-family:'Cairo',sans-serif;font-size:11px;letter-spacing:1.2px;
+    color:var(--muted);margin:0 6px 10px}
+  .chip{border:0;border-radius:3px;padding:11px 12px;font-size:13.5px;white-space:normal;text-align:right;line-height:1.5}
+  .chip:hover{background:rgba(0,0,0,.045);color:var(--ink)}
+  .chip.on{background:var(--green);color:#fff;border-color:transparent}
+  .mini{right:var(--side)}
+  .mini-in{max-width:none}
+  .hero h1{font-size:clamp(52px,5vw,72px)}
+  .chapter{padding-top:48px}
+  .ch-body{font-size:19px}
+}
